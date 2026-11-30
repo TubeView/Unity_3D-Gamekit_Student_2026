@@ -12,7 +12,7 @@ public class LightingManager : MonoBehaviour
 
     [Header("Time Settings")]
     [SerializeField, Range(0f, 24f)]
-    private float TimeOfDay = 12f;
+    public float TimeOfDay = 12f;
 
     [SerializeField] private float speed = 1f;
 
