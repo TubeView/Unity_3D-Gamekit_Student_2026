@@ -2,6 +2,7 @@ using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class AudioManager : MonoBehaviour
@@ -10,10 +11,36 @@ public class AudioManager : MonoBehaviour
     
     //public float combatTimer;
     private bool inCombat = false;
+    private bool inLowHealth = false;
     public EventReference combatReference;
+    public EventReference lowHealthReference;
+    public EventReference musicReference;
+    public EventReference currentEventRef;
     public EventInstance combatInstance;
+    public EventInstance lowHealthInstance;
+    public EventInstance musicInstance;
+    public EventInstance currentEventInstance;
     
     private Coroutine combatCoroutine;
+
+    /*private Dictionary<string, VCA> vcaDictionary = new Dictionary<string, VCA>();
+    
+    private VCA vcaVariable;*/
+
+    public enum Playstate
+    {
+        Play,
+        Stop,
+        SetParameter
+    }
+
+    public struct MusicEvent
+    {
+        public string eventName;
+        public Playstate[] playstate;
+    }
+    
+    
     
     void Awake()
     {
@@ -30,7 +57,18 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        /*vcaVariable = RuntimeManager.GetVCA("CopyVCAPathFromFMOD");
+        vcaDictionary.Add();*/
         combatInstance = RuntimeManager.CreateInstance(combatReference);
+        lowHealthInstance = RuntimeManager.CreateInstance(lowHealthReference);
+        currentEventInstance = RuntimeManager.CreateInstance(currentEventRef);
+        musicInstance = RuntimeManager.CreateInstance(musicReference);
+        
+        /*eventInstans.getDescription(out EventDescription eventDescription);
+        eventDescription.getPath(out string eventPath);
+        Debug.Log(eventPath);
+        Debug.Log(eventRef.Path);*/
+        //eventDescription.isOneShot(out bool isOS);
     }
 
     // Update is called once per frame
@@ -38,7 +76,27 @@ public class AudioManager : MonoBehaviour
     {
         
     }
+    
+    public void PlayMusic(EventInstance eventInstance, EventInstance newEventInstance)
+    {
+        
+    }
 
+    public void StopMusic(EventInstance eventInstance)
+    {
+        
+    }
+    
+    public void SetParameter()
+    {
+        
+    }
+
+    public void SpawnJingle()
+    {
+        
+    }
+    
     public void Combat()
     {
         if (!inCombat)
@@ -54,17 +112,51 @@ public class AudioManager : MonoBehaviour
         }
     }
     
+    public void Combo()
+    {
+        
+    }
+
+    public void LowHealth()
+    {
+        if (!inLowHealth)
+        {
+            inLowHealth = true;
+            lowHealthInstance.start();
+        }
+        else
+        {
+            lowHealthInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        }
+    }
+
+    public void GameOver()
+    {
+        
+    }
+
+    public void BossBattle()
+    {
+        
+    }
+    
     private IEnumerator CombatCoroutine()
     {
         yield return new WaitForSeconds(3f);
         combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
     }
-    
-    public void PlaySound(string soundName)
+
+    /*public void MyVCA()
     {
-        Debug.Log(soundName);
-    }
+        if (vcaDictionary.ContainsKey("Master"))
+        {
+            vcaDictionary["Master"].setVolume(1);
+            vcaDictionary["Master"].getVolume(out float volume);
+            vcaDictionary.Remove("Master");
+        }
+
+    }*/
 
     
 }

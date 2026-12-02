@@ -72,5 +72,6 @@ MonoBehaviour:
       Data2: 1213826197
       Data3: 401556127
       Data4: -2040234267
-    Path: event:/Music
-  timeOfDay: 0
+    Path: event:/OutdoorMusic
+  collisionEnterAction: 0
+  collisionExitAction: 0
