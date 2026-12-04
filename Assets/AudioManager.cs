@@ -8,10 +8,11 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
-    
-    //public float combatTimer;
+
+    public float combatTimer;
     private bool inCombat = false;
     private bool inLowHealth = false;
+    private float currentTime;
     public EventReference combatReference;
     public EventReference lowHealthReference;
     public EventReference musicReference;
@@ -26,21 +27,18 @@ public class AudioManager : MonoBehaviour
     /*private Dictionary<string, VCA> vcaDictionary = new Dictionary<string, VCA>();
     
     private VCA vcaVariable;*/
-
-    public enum Playstate
+    
+    private LightingManager lightningManager;
+    
+    public enum TimeOfDay
     {
-        Play,
-        Stop,
-        SetParameter
-    }
-
-    public struct MusicEvent
-    {
-        public string eventName;
-        public Playstate[] playstate;
+        Morning,
+        Day,
+        Evening,
+        Night
     }
     
-    
+    public TimeOfDay timeOfDay;
     
     void Awake()
     {
@@ -57,12 +55,13 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        lightningManager = GameObject.Find("TimeOfDay").GetComponent<LightingManager>();
         /*vcaVariable = RuntimeManager.GetVCA("CopyVCAPathFromFMOD");
         vcaDictionary.Add();*/
         combatInstance = RuntimeManager.CreateInstance(combatReference);
         lowHealthInstance = RuntimeManager.CreateInstance(lowHealthReference);
         currentEventInstance = RuntimeManager.CreateInstance(currentEventRef);
-        musicInstance = RuntimeManager.CreateInstance(musicReference);
+        //musicInstance = RuntimeManager.CreateInstance(musicReference);
         
         /*eventInstans.getDescription(out EventDescription eventDescription);
         eventDescription.getPath(out string eventPath);
@@ -74,12 +73,46 @@ public class AudioManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        currentTime = lightningManager.TimeOfDay;
+        Debug.Log((int)currentTime);
+        switch ((int)currentTime)
+        {
+            case 5:
+                timeOfDay = TimeOfDay.Morning;
+                Debug.Log("It is now morning"); 
+                break;
+            case 11:
+                timeOfDay = TimeOfDay.Day;
+                Debug.Log("It is now day"); 
+                break;
+            case 17:
+                timeOfDay = TimeOfDay.Evening;
+                Debug.Log("It is now evening"); 
+                break;
+            case 23:
+                timeOfDay = TimeOfDay.Night;
+                Debug.Log("It is now night"); 
+                break;
+        }
     }
     
-    public void PlayMusic(EventInstance eventInstance, EventInstance newEventInstance)
+    public void PlayMusic(EventInstance newEventInstance)
     {
-        
+        switch (timeOfDay)
+        {
+            case TimeOfDay.Morning:
+                newEventInstance.setParameterByNameWithLabel("TimeOfDay","Morning");
+                break;
+            case TimeOfDay.Day:
+                newEventInstance.setParameterByNameWithLabel("TimeOfDay","Day");
+                break;
+            case TimeOfDay.Evening:
+                newEventInstance.setParameterByNameWithLabel("TimeOfDay","Evening");
+                break;
+            case TimeOfDay.Night:
+                newEventInstance.setParameterByNameWithLabel("TimeOfDay","Night");
+                break;
+        }
     }
 
     public void StopMusic(EventInstance eventInstance)
@@ -142,7 +175,7 @@ public class AudioManager : MonoBehaviour
     
     private IEnumerator CombatCoroutine()
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(combatTimer);
         combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
     }

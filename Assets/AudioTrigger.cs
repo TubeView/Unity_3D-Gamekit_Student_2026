@@ -9,19 +9,9 @@ public class AudioTrigger : MonoBehaviour
 
     public EventInstance eventInstance;
     public EventReference eventReference;
-    /*private LightingManager lightningManager;
     private int enters;
-    private float currentTime;
 
-    public enum TimeOfDay
-    {
-        Morning,
-        Day,
-        Evening,
-        Night
-    }
-
-    public TimeOfDay timeOfDay;*/
+    
     
     public enum Action
     {
@@ -40,53 +30,18 @@ public class AudioTrigger : MonoBehaviour
     void Start()
     {
         //AudioManager.instance.PlaySound("ASound");
-        //currentTime = lightningManager.CurrentTime;
-        eventInstance = RuntimeManager.CreateInstance(eventReference);
-        eventInstance.start();
+        /*eventInstance = RuntimeManager.CreateInstance(eventReference);
+        eventInstance.start();*/
         //enters = 0;
     }
 
     // Update is called once per frame
     void Update()
     {
-        /*Debug.Log("Enters: " + enters);
-        /Debug.Log("CurrentTime: " + currentTime);
-        /Debug.Log("TimeOfDay: " + timeOfDay);
-        /if (enters >= 2)
+        //Debug.Log("Enters: " + enters);
+        /*if (enters >= 2)
         {
             eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
-        }
-
-        switch (currentTime)
-        {
-            case 6:
-                timeOfDay = TimeOfDay.Morning;
-                break;
-            case 12:
-                timeOfDay = TimeOfDay.Day;
-                break;
-            case 18:
-                timeOfDay = TimeOfDay.Evening;
-                break;
-            case 24:
-                timeOfDay = TimeOfDay.Night;
-                break;
-        }
-
-        switch (timeOfDay)
-        {
-            case TimeOfDay.Morning:
-                eventInstance.setParameterByNameWithLabel("TimeOfDay","Morning");
-                break;
-            case TimeOfDay.Day:
-                eventInstance.setParameterByNameWithLabel("TimeOfDay","Day");
-                break;
-            case TimeOfDay.Evening:
-                eventInstance.setParameterByNameWithLabel("TimeOfDay","Evening");
-                break;
-            case TimeOfDay.Night:
-                eventInstance.setParameterByNameWithLabel("TimeOfDay","Night");
-                break;
         }*/
     }
 
@@ -95,7 +50,7 @@ public class AudioTrigger : MonoBehaviour
         switch (collisionEnterAction)
         {
             case Action.Start:
-                eventInstance.start();
+                //AudioManager.PlayMusic(eventInstance);
                 break;
             case Action.Stop:
                 eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
@@ -115,7 +70,7 @@ public class AudioTrigger : MonoBehaviour
         switch (collisionExitAction)
         {
             case Action.Start:
-                eventInstance.start();
+                //AudioManager.PlayMusic(eventInstance);
                 break;
             case Action.Stop:
                 eventInstance.stop(STOP_MODE.ALLOWFADEOUT);

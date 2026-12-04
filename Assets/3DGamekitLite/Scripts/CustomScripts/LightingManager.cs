@@ -100,6 +100,8 @@ public class LightingManager : MonoBehaviour
         }
 
         UpdateLighting(TimeOfDay / 24f);
+        //Debug.Log(CurrentTime);
+        //Debug.Log(TimeOfDay);
     }
 
     private void UpdateLighting(float timePercent)
