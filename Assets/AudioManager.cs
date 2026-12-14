@@ -3,6 +3,7 @@ using FMODUnity;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Gamekit3D;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class AudioManager : MonoBehaviour
@@ -30,6 +31,16 @@ public class AudioManager : MonoBehaviour
     [Header("Outdoor/Indoor Music")]
     public EventReference outdoorMusicReference;
     public EventInstance outdoorMusicInstance;
+
+    [Header("Boss Battle")]
+    public bool isBossBattle;
+    
+    public int bossStageValue;
+
+    public string bossParamName;
+    
+    public EventReference bossBattleReference;
+    public EventInstance bossBattleInstance;
     
     public EventReference indoorMusicReference;
     public EventInstance indoorMusicInstance;
@@ -37,7 +48,7 @@ public class AudioManager : MonoBehaviour
     public EventReference musicReference;
     public EventReference currentEventRef;
     public EventInstance musicInstance;
-    public EventInstance currentEventInstance;
+    public EventInstance currentMusicInstance;
     
     private Coroutine combatCoroutine;
 
@@ -79,7 +90,7 @@ public class AudioManager : MonoBehaviour
         lowHealthInstance = RuntimeManager.CreateInstance(lowHealthReference);
         outdoorMusicInstance = RuntimeManager.CreateInstance(outdoorMusicReference);
         indoorMusicInstance = RuntimeManager.CreateInstance(indoorMusicReference);
-        currentEventInstance = RuntimeManager.CreateInstance(currentEventRef);
+        bossBattleInstance = RuntimeManager.CreateInstance(bossBattleReference);
         //musicInstance = RuntimeManager.CreateInstance(musicReference);
         
         /*eventInstans.getDescription(out EventDescription eventDescription);
@@ -119,13 +130,17 @@ public class AudioManager : MonoBehaviour
     {
         if (!isIndoor)
         {
-            indoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            currentMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            //indoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
             outdoorMusicInstance.start();
+            currentMusicInstance = outdoorMusicInstance;
         }
         else if (isIndoor)
         {
-            outdoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            currentMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            //outdoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
             indoorMusicInstance.start();
+            currentMusicInstance = indoorMusicInstance;
         }
         /*switch (timeOfDay)
         {
@@ -195,11 +210,27 @@ public class AudioManager : MonoBehaviour
     public void GameOver()
     {
         RuntimeManager.PlayOneShot(gameOverStinger);
+        
+        GameObject boss = GameObject.Find("Grenadier");
+        if (boss != null)
+        {
+            boss.GetComponentInChildren<Damageable>().ResetDamage();
+            ResetBossStageValue();
+        }
+
+        Debug.Log("Boss " + boss);
+        
+        bossStageValue = 0;
     }
 
-    public void BossBattle()
+    public void StartBossBattle()
     {
-        
+        if (!isBossBattle)
+        {
+            isBossBattle = true;
+            bossBattleInstance.start();
+            currentMusicInstance = bossBattleInstance;
+        }
     }
     
     private IEnumerator CombatCoroutine()
@@ -207,6 +238,28 @@ public class AudioManager : MonoBehaviour
         yield return new WaitForSeconds(combatTimer);
         combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
+    }
+
+    public void IncrementBossStage()
+    {
+        bossStageValue++;
+        bossBattleInstance.setParameterByName(bossParamName, bossStageValue);
+    }
+
+    public void ResetBossStageValue()
+    {
+        bossStageValue = 0;
+        bossBattleInstance.setParameterByName(bossParamName, bossStageValue);
+    }
+
+    public void StopBossMusic()
+    {
+        
+    }
+
+    public void BossDefeated()
+    {
+        
     }
 
     /*public void MyVCA()

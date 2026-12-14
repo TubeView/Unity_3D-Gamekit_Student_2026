@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Gamekit3D;
 
 namespace Gamekit3D
 {
@@ -130,11 +131,13 @@ namespace Gamekit3D
         {
             m_EnemyController.animator.SetTrigger(hashHitParam);
             m_CoreMaterial.SetColor("_Color2", Color.red);
+            
         }
 
         public void Die()
         {
             m_EnemyController.animator.SetTrigger(hashDeathParam);
+            //AudioManager.instance.bossStageValue = 0;
         }
 
         public void ActivateShield()
