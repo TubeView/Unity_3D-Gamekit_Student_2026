@@ -7,8 +7,8 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 public class AudioTrigger : MonoBehaviour
 {
 
-    public EventInstance eventInstance;
-    public EventReference eventReference;
+    //public EventInstance eventInstance;
+    //public EventReference eventReference;
     private int enters;
 
     
@@ -53,13 +53,13 @@ public class AudioTrigger : MonoBehaviour
                 //AudioManager.PlayMusic(eventInstance);
                 break;
             case Action.Stop:
-                eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+                //eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
                 break;
             case Action.Progress:
-                eventInstance.setParameterByName("Progression", 1);
+                //eventInstance.setParameterByName("Progression", 1);
                 break;
             case Action.Deprogress:
-                eventInstance.setParameterByName("Progression", 0);
+                //eventInstance.setParameterByName("Progression", 0);
                 break;
         }
         //eventInstance.setParameterByName("Progression",1);
@@ -73,13 +73,13 @@ public class AudioTrigger : MonoBehaviour
                 //AudioManager.PlayMusic(eventInstance);
                 break;
             case Action.Stop:
-                eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+                //eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
                 break;
             case Action.Progress:
-                eventInstance.setParameterByName("Progression", 1);
+                //eventInstance.setParameterByName("Progression", 1);
                 break;
             case Action.Deprogress:
-                eventInstance.setParameterByName("Progression", 0);
+                //eventInstance.setParameterByName("Progression", 0);
                 break;
         }
     }

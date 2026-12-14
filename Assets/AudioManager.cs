@@ -10,15 +10,32 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance;
 
     public float combatTimer;
+    private bool isIndoor;
     private bool inCombat = false;
     private bool inLowHealth = false;
     private float currentTime;
+    
+    [Header("Combat")]
     public EventReference combatReference;
+    public EventInstance combatInstance;
+    
+    
+    [Header("Low Health")]
     public EventReference lowHealthReference;
+    public EventInstance lowHealthInstance;
+    
+    [Header("Death")]
+    public EventReference gameOverStinger;
+
+    [Header("Outdoor/Indoor Music")]
+    public EventReference outdoorMusicReference;
+    public EventInstance outdoorMusicInstance;
+    
+    public EventReference indoorMusicReference;
+    public EventInstance indoorMusicInstance;
+    
     public EventReference musicReference;
     public EventReference currentEventRef;
-    public EventInstance combatInstance;
-    public EventInstance lowHealthInstance;
     public EventInstance musicInstance;
     public EventInstance currentEventInstance;
     
@@ -60,6 +77,8 @@ public class AudioManager : MonoBehaviour
         vcaDictionary.Add();*/
         combatInstance = RuntimeManager.CreateInstance(combatReference);
         lowHealthInstance = RuntimeManager.CreateInstance(lowHealthReference);
+        outdoorMusicInstance = RuntimeManager.CreateInstance(outdoorMusicReference);
+        indoorMusicInstance = RuntimeManager.CreateInstance(indoorMusicReference);
         currentEventInstance = RuntimeManager.CreateInstance(currentEventRef);
         //musicInstance = RuntimeManager.CreateInstance(musicReference);
         
@@ -98,7 +117,17 @@ public class AudioManager : MonoBehaviour
     
     public void PlayMusic(EventInstance newEventInstance)
     {
-        switch (timeOfDay)
+        if (!isIndoor)
+        {
+            indoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            outdoorMusicInstance.start();
+        }
+        else if (isIndoor)
+        {
+            outdoorMusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            indoorMusicInstance.start();
+        }
+        /*switch (timeOfDay)
         {
             case TimeOfDay.Morning:
                 newEventInstance.setParameterByNameWithLabel("TimeOfDay","Morning");
@@ -112,7 +141,7 @@ public class AudioManager : MonoBehaviour
             case TimeOfDay.Night:
                 newEventInstance.setParameterByNameWithLabel("TimeOfDay","Night");
                 break;
-        }
+        }*/
     }
 
     public void StopMusic(EventInstance eventInstance)
@@ -165,7 +194,7 @@ public class AudioManager : MonoBehaviour
 
     public void GameOver()
     {
-        
+        RuntimeManager.PlayOneShot(gameOverStinger);
     }
 
     public void BossBattle()

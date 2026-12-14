@@ -5170,7 +5170,7 @@ MonoBehaviour:
       Data2: 1213826197
       Data3: 401556127
       Data4: -2040234267
-    Path: event:/OutdoorMusic
+    Path: event:/Music/OutdoorMusic
   Event: 
   EventPlayTrigger: 1
   EventStopTrigger: 2
@@ -5491,7 +5491,7 @@ RenderTexture:
   m_TextureSettings:
     serializedVersion: 2
     m_FilterMode: 1
-    m_Aniso: 1
+    m_Aniso: 0
     m_MipBias: 0
     m_WrapU: 1
     m_WrapV: 1
@@ -536493,7 +536493,7 @@ RenderTexture:
   m_TextureSettings:
     serializedVersion: 2
     m_FilterMode: 1
-    m_Aniso: 1
+    m_Aniso: 0
     m_MipBias: 0
     m_WrapU: 1
     m_WrapV: 1

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using Gamekit3D.Message;
 using UnityEngine.Serialization;
+using Gamekit3D;
 
 namespace Gamekit3D
 {
@@ -109,7 +110,13 @@ namespace Gamekit3D
             currentHitPoints -= data.amount;
 
             if (currentHitPoints <= 0)
+            {
                 schedule += OnDeath.Invoke; //This avoid race condition when objects kill each other.
+                if (gameObject.CompareTag(tag = "Player"))
+                {
+                    AudioManager.instance.GameOver();
+                }
+            }
             else
                 OnReceiveDamage.Invoke();
 
