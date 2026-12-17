@@ -136,6 +136,7 @@ namespace Gamekit3D
 
         public void Die()
         {
+            Debug.Log("The Boss Should Be Dead");
             m_EnemyController.animator.SetTrigger(hashDeathParam);
             //AudioManager.instance.bossStageValue = 0;
         }
